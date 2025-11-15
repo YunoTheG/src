@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 83% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 4%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 198 93% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 318 93% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 198 93% 60%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 83% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 4%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 198 93% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 318 93% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 198 93% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    animation: background-pan 15s linear infinite;
+    background-image: radial-gradient(at 20% 25%, hsl(var(--primary) / 0.15), transparent 50%),
+                      radial-gradient(at 75% 30%, hsl(var(--accent) / 0.15), transparent 50%),
+                      radial-gradient(at 90% 85%, hsl(var(--primary) / 0.1), transparent 50%),
+                      radial-gradient(at 10% 90%, hsl(var(--accent) / 0.1), transparent 50%);
+    background-size: 200% 200%;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/50 backdrop-blur-xl border border-white/10 rounded-lg shadow-lg;
+  }
+
+  .glowing-btn {
+    @apply relative overflow-hidden bg-primary text-primary-foreground shadow-[0_0_10px_hsl(var(--primary)),0_0_20px_hsl(var(--primary)/50%)] transition-all duration-300 hover:shadow-[0_0_20px_hsl(var(--primary)),0_0_40px_hsl(var(--primary)/80%)];
+  }
+  
+  .glowing-btn::before {
+    content: '';
+    @apply absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-r from-transparent to-white/30;
+    transform: rotate(45deg);
+    animation: glow-sweep 2.5s infinite;
+  }
+
+  .glowing-border {
+    @apply border border-primary/30 shadow-[0_0_15px_hsl(var(--primary)/20%)] transition-all duration-300;
+  }
+  
+  .glowing-accent-btn {
+    @apply relative overflow-hidden bg-accent text-accent-foreground shadow-[0_0_10px_hsl(var(--accent)),0_0_20px_hsl(var(--accent)/50%)] transition-all duration-300 hover:shadow-[0_0_20px_hsl(var(--accent)),0_0_40px_hsl(var(--accent)/80%)];
+  }
+
+  .glowing-accent-btn::before {
+    content: '';
+    @apply absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-r from-transparent to-white/30;
+    transform: rotate(45deg);
+    animation: glow-sweep 2.5s infinite;
+  }
+  
+  .animated-logo {
+    animation: logo-glow 5s infinite alternate;
+  }
+}
+
+@keyframes glow-sweep {
+  0% {
+    transform: translate(-150%, -50%) rotate(45deg);
+  }
+  100% {
+    transform: translate(150%, 50%) rotate(45deg);
+  }
+}
+
+@keyframes background-pan {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 25% 50%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 50% 25%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes logo-glow {
+  0% {
+    color: hsl(var(--primary));
+    filter: drop-shadow(0 0 2px hsl(var(--primary)));
+  }
+  50% {
+    color: hsl(var(--accent));
+    filter: drop-shadow(0 0 5px hsl(var(--accent)));
+  }
+  100% {
+    color: hsl(var(--primary));
+    filter: drop-shadow(0 0 2px hsl(var(--primary)));
+  }
+}
